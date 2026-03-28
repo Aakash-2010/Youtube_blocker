@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Extras Blocker</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <div class="popup__header">
+        <p class="popup__eyebrow">YouTube Extras Blocker</p>
+      </div>
+
+      <label class="toggle-card" for="extension-toggle">
+        <div>
+          <span class="toggle-card__title">Enable blocker</span>
+          <p class="toggle-card__description">
+            Hide distracting YouTube elements with one switch.
+          </p>
+        </div>
+        <span class="toggle">
+          <input id="extension-toggle" type="checkbox">
+          <span class="toggle__track"></span>
+        </span>
+      </label>
+
+      <label class="toggle-card toggle-card--secondary" for="focus-mode-toggle">
+        <div>
+          <span class="toggle-card__title">Focus mode</span>
+          <p class="toggle-card__description">
+            Hide comments, related videos, autoplay, and end-screen clutter.
+          </p>
+        </div>
+        <span class="toggle">
+          <input id="focus-mode-toggle" type="checkbox">
+          <span class="toggle__track"></span>
+        </span>
+      </label>
+
+      <p class="popup__status" id="status-text" aria-live="polite"></p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

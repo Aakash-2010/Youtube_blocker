@@ -1,0 +1,64 @@
+/* Hide obvious Shorts surfaces before JS cleanup runs. */
+html.yt-extras-enabled ytd-reel-shelf-renderer,
+html.yt-extras-enabled ytd-rich-shelf-renderer[is-shorts],
+html.yt-extras-enabled a[href^="/shorts"],
+html.yt-extras-enabled a[href*="/shorts/"] {
+  display: none !important;
+}
+
+/* Focus mode on watch pages: remove extra engagement and recommendation surfaces. */
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy #comments,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy ytd-comments,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy #secondary,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy #related,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy ytd-watch-next-secondary-results-renderer,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy .ytp-ce-element,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy .ytp-ce-covering-overlay,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy .ytp-show-tiles .ytp-videowall-still,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy .ytp-endscreen-content,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy .ytp-scroll-min,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy ytd-compact-autoplay-renderer,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy #panels,
+html.yt-extras-enabled.yt-extras-focus-mode ytd-watch-flexy ytd-engagement-panel-section-list-renderer {
+  display: none !important;
+}
+
+.yt-extras-guide-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 24px);
+  min-height: 40px;
+  margin: 4px 12px 8px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.yt-extras-guide-toggle:hover {
+  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+}
+
+.yt-extras-guide-toggle-label {
+  pointer-events: none;
+}
+
+.yt-extras-guide-toggle-chevron::before {
+  content: "v";
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1;
+  transform: rotate(0deg);
+  transition: transform 120ms ease;
+}
+
+.yt-extras-guide-toggle.is-collapsed .yt-extras-guide-toggle-chevron::before {
+  transform: rotate(-90deg);
+}

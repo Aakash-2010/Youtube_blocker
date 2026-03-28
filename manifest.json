@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Extras Blocker",
+  "version": "1.0.0",
+  "description": "Hides YouTube Shorts and selected sidebar sections like Shorts, Explore, and More from YouTube.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "action": {
+    "default_title": "YouTube Extras Blocker",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://youtube.com/*",
+        "*://m.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "*://www.youtube.com/*",
+    "*://youtube.com/*",
+    "*://m.youtube.com/*"
+  ]
+}
